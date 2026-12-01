@@ -35,15 +35,24 @@ body{padding:16px}.public{max-width:540px;margin:auto}.art,.magic-art{pointer-ev
   const info = document.getElementById('info');
   const carte = document.getElementById('carte');
   const expire = Date.parse('2026-12-26T00:00:00+01:00');
+  function lireLien(brut) {
+    if (!/^[A-Za-z0-9_-]{1,2048}$/.test(brut)) throw new Error();
+    const compact = brut.startsWith('_');
+    const charge = compact ? brut.slice(1) : brut;
+    const texte = new TextDecoder('utf-8', {fatal:true}).decode(Uint8Array.from(atob(charge.replace(/-/g,'+').replace(/_/g,'/')), x => x.charCodeAt(0)));
+    if (!compact) return JSON.parse(texte);
+    const [positions, hotes, ...invites] = texte.split('|');
+    if (!/^[0-9]{1,2},[0-9]{1,2}$/.test(positions) || !hotes) throw new Error();
+    const [i, j] = positions.split(',').map(Number);
+    return {v: 2, invite: invites[i], cadeau: invites[j], invites, hotes};
+  }
   function afficher() {
     carte.hidden = true;
     info.hidden = false;
     if (!location.hash) { info.textContent = 'Ouvre le lien personnel reçu par message pour accéder à ton invitation.'; return; }
     if (Date.now() >= expire) { info.textContent = 'Cette invitation a expiré.'; return; }
     try {
-      const brut = location.hash.slice(1);
-      if (!/^[A-Za-z0-9_-]{1,2048}$/.test(brut)) throw new Error();
-      const data = JSON.parse(new TextDecoder('utf-8', {fatal:true}).decode(Uint8Array.from(atob(brut.replace(/-/g,'+').replace(/_/g,'/')), x => x.charCodeAt(0))));
+      const data = lireLien(location.hash.slice(1));
       if (data.v !== 2 || !Array.isArray(data.invites) || data.invites.length < 3 || !data.invites.every(n => typeof n === 'string' && n.length > 0) || !data.invites.includes(data.invite) || !data.invites.includes(data.cadeau) || data.invite === data.cadeau || typeof data.hotes !== 'string') throw new Error();
       carte.querySelector('.eyebrow').textContent = 'Noël chez ' + data.hotes;
       carte.querySelector('#salutation').textContent = 'Coucou ' + data.invite + ' !';
