@@ -192,6 +192,7 @@ h1{
 <script>
 'use strict';
 (() => {
+  const FIXE = {"eyebrow": "Le Noël de la Peuplade", "date": "Le 28 décembre", "budget": "15 € maximum", "surprise": "Garde la surprise jusqu’au 28 !", "expire": "2026-12-29T00:00:00+01:00", "lienNote": "Ton lien reste consultable jusqu’au 28 décembre à 23 h 59.", "note": ""};
   const info = document.getElementById('info');
   const carte = document.getElementById('carte');
   const VIDE = 'Ouvre le lien personnel reçu par message pour accéder à ton invitation.';
@@ -201,6 +202,11 @@ h1{
     const charge = brut.slice(1);
     const texte = new TextDecoder('utf-8', {fatal:true}).decode(Uint8Array.from(atob(charge.replace(/-/g,'+').replace(/_/g,'/')), x => x.charCodeAt(0)));
     const champs = texte.split('|');
+    if (champs[0] === 'v4') {
+      const [, invite, cadeau, ...invites] = champs;
+      if (!invite || !cadeau || !invites.length) throw new Error();
+      return Object.assign({}, FIXE, {invite, cadeau, invites});
+    }
     if (champs[0] !== 'v3' || champs.length < 11) throw new Error();
     const [, invite, cadeau, eyebrow, date, budget, surprise, expire, lienNote, note, ...invites] = champs;
     if (!invite || !cadeau || !eyebrow || !date || !budget || !expire || !invites.length) throw new Error();
