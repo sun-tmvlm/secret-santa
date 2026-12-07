@@ -1,38 +1,201 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow"><meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#061f18">
 <meta name="description" content="Une invitation privée pour le Secret Santa de la Peuplade.">
 <title>Secret Santa | Le Noël de la Peuplade</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,sans-serif;color:var(--foreground,#302524)}.intro{margin:0 0 16px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.option{min-width:0}.caption{font-size:.85rem;font-weight:650;margin:0 0 7px}.card{--gold:#ffdf9a;--sub:#f8e5e2;--edge:#b68752;--ink:#fff5e0;--fill:#501426;--button:#ffdf9a;--button-text:#40151e;position:relative;overflow:hidden;padding:22px 18px 20px;text-align:center;border:1px solid var(--edge);border-radius:18px;background:var(--fill);color:var(--ink)}.b .card{--gold:#7a4224;--sub:#69333a;--edge:#c69453;--ink:#4e1723;--fill:#fff4df;--button:#791e32;--button-text:#fff8e9;border-radius:4px;border:3px double var(--edge);background-image:radial-gradient(ellipse at 50% 0%,#fffdf4,transparent 70%)}.a .card{background-image:radial-gradient(ellipse at 50% 0%,#8c2c45,transparent 72%)}.art{display:block;width:94px;height:76px;margin:0 auto 8px;color:var(--gold)}.eyebrow{margin:0;color:var(--gold);font-size:.72rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase}.card h2{margin:2px 0 1px;font:normal clamp(1.7rem,5vw,2.4rem)/1.14 Georgia,serif}.date{color:var(--sub);margin:3px 0 16px;font-size:.88rem}.intro-card{margin:0 auto;max-width:31ch}.guest-box{padding:10px 0;margin:13px 0;border-block:1px solid var(--edge)}.guest-box h3{margin:0 0 3px;color:var(--gold);font-size:.85rem}.guests{font-size:.84rem;margin:0}.note{font-size:.75rem;color:var(--sub);margin:3px 0 0}.reveal-button{border:0;border-radius:100px;padding:10px 17px;background:var(--button);color:var(--button-text);font:inherit;font-weight:700;cursor:pointer;min-height:44px}.b .reveal-button{border-radius:5px}.reveal-button:focus-visible{outline:2px solid currentColor;outline-offset:3px}.result{margin:12px auto 0;border:1px solid var(--edge);padding:10px;border-radius:8px}.result p{margin:0}.result .name{display:block;color:var(--gold);font:normal 2rem Georgia,serif;margin:3px 0}.result svg{display:block;width:34px;height:34px;margin:0 auto 3px;color:var(--gold)}.rules{margin:10px 0 0;font-size:.82rem;color:var(--sub)}@media(max-width:620px){.grid{grid-template-columns:1fr}}
-.grid{grid-template-columns:minmax(0,540px)}.rules p{margin:0}.festive-divider{display:flex;align-items:center;justify-content:center;gap:8px;margin:5px 0;color:var(--gold)}.festive-divider::before,.festive-divider::after{content:"";width:30px;height:1px;background:var(--edge)}.festive-divider svg{width:24px;height:21px}.menu-note{margin-top:8px!important}.link-note{margin-top:5px!important}.result .surprise{display:inline-block;margin-top:8px;padding:4px 11px;background:var(--gold);color:var(--button-text);border-radius:100px;font-size:.85rem;font-weight:750}
-.magic-art{display:block;width:40px;height:25px;margin:6px auto 0;color:var(--gold)}
-body{padding:16px}.public{max-width:540px;margin:auto}.art,.magic-art{pointer-events:none}[hidden]{display:none!important}.card p{overflow-wrap:anywhere}</style></head>
-<body><main class="public a"><div id="info" class="card">Ouvre le lien personnel reçu par message pour accéder à ton invitation.</div>
-<section class="card" id="carte" hidden>
-<svg aria-hidden="true" class="art" viewBox="0 0 100 80" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M50 0v15m-4 0h8v6h-8z"/><circle cx="50" cy="47" r="26"/><path d="M26 39q24 13 48 0M26 54q24 13 48 0m-24-9v14m-7-7h14M14 15v14m-7-7h14m62 28v14m-7-7h14M79 9v10m-5-5h10"/></svg>
+:root{
+  --nuit:#061f18;
+  --or:#e9be62;
+  --or-clair:#f8e2a8;
+  --or-fonce:#c9963a;
+  --creme:#f5f0e3;
+  --sauge:#a7c3b2;
+  --menthe:#9fe3bd;
+  --trait:rgba(233,190,98,.34);
+}
+*{box-sizing:border-box}
+html{background:var(--nuit)}
+body{
+  margin:0;min-height:100vh;padding:22px 16px 44px;
+  display:flex;justify-content:center;align-items:flex-start;
+  font:16px/1.55 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color:var(--creme);-webkit-font-smoothing:antialiased;
+  background:
+    radial-gradient(900px 520px at 50% -12%,#175b42 0%,rgba(23,91,66,0) 62%),
+    radial-gradient(700px 420px at 8% 108%,#0e4533 0%,rgba(14,69,51,0) 58%),
+    radial-gradient(600px 360px at 96% 4%,rgba(233,190,98,.10) 0%,rgba(233,190,98,0) 60%),
+    var(--nuit);
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;
+  background-image:
+    radial-gradient(circle,rgba(248,226,168,.55) 0 1px,transparent 1.5px),
+    radial-gradient(circle,rgba(248,226,168,.3) 0 1px,transparent 1.5px);
+  background-size:190px 190px,290px 290px;
+  background-position:0 0,90px 140px;
+}
+.carte{
+  position:relative;width:100%;max-width:520px;overflow:hidden;
+  padding:30px 26px 30px;border-radius:26px;
+  background:linear-gradient(165deg,#124b37 0%,#0c3527 52%,#082a20 100%);
+  border:1px solid var(--trait);
+  box-shadow:0 34px 70px -34px rgba(0,0,0,.85),inset 0 1px 0 rgba(248,226,168,.2);
+}
+.carte::before{
+  content:"";position:absolute;inset:9px;border-radius:19px;
+  border:1px solid rgba(233,190,98,.14);pointer-events:none;
+}
+.coin{position:absolute;top:0;pointer-events:none;opacity:.8}
+.coin-gauche{left:0;width:132px;height:132px}
+.coin-droite{right:0;width:120px;height:120px}
+.scintille{animation:scintille 3.6s ease-in-out infinite}
+.scintille:nth-of-type(2){animation-delay:1.2s}
+.scintille:nth-of-type(3){animation-delay:2.1s}
+.carte::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(circle,rgba(248,226,168,.28) 0 1px,transparent 1.4px);
+  background-size:120px 120px;background-position:20px 30px;
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 45%);
+  mask-image:linear-gradient(180deg,#000,transparent 45%);
+}
+.boule{display:block;width:86px;height:auto;margin:0 auto 12px}
+.eyebrow{
+  margin:0 0 8px;text-align:center;font-size:11px;font-weight:700;
+  letter-spacing:.24em;text-transform:uppercase;color:var(--or-clair);
+}
+h1{
+  margin:0 0 6px;text-align:center;font-size:clamp(30px,8.4vw,40px);line-height:1.02;
+  font-weight:800;letter-spacing:-.025em;
+  background:linear-gradient(180deg,#fff4d6 0%,var(--or) 58%,var(--or-fonce) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.date{
+  margin:0 0 20px;text-align:center;font-size:14px;font-weight:600;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--menthe);
+}
+.intro{margin:0 0 22px;font-size:16px;color:var(--creme)}
+.intro strong{display:block;margin-bottom:6px;font-size:20px;font-weight:700;color:var(--or-clair)}
+.encart{
+  margin:0 0 22px;padding:16px 16px 14px;border-radius:16px;
+  background:rgba(6,31,24,.42);border:1px solid rgba(233,190,98,.18);
+}
+.encart h2{
+  margin:0 0 10px;font-size:11px;font-weight:700;letter-spacing:.2em;
+  margin:0 0 12px;text-transform:uppercase;color:#f0c878;
+}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0;padding:0;list-style:none}
+.chips .saut{flex:0 0 100%;height:0}
+.chips li{
+  padding:6px 13px;border-radius:999px;font-size:13.5px;font-weight:600;text-align:center;
+  color:var(--or-clair);background:rgba(233,190,98,.08);border:1px solid rgba(233,190,98,.24);
+}
+.note{margin:10px 0 0;font-size:13px;color:var(--sauge)}
+.reveal{
+  display:block;width:100%;border:0;border-radius:999px;padding:17px 20px;
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:.01em;color:#08281e;
+  background:linear-gradient(180deg,#fbe9bd 0%,var(--or) 46%,#d2a044 100%);
+  box-shadow:0 14px 30px -14px rgba(233,190,98,.85),inset 0 1px 0 #fff6da;
+  cursor:pointer;transition:transform .16s ease,box-shadow .2s ease;
+}
+.reveal:hover{transform:translateY(-1px);box-shadow:0 18px 34px -14px rgba(233,190,98,.95),inset 0 1px 0 #fff6da}
+.reveal:active{transform:translateY(0)}
+.reveal:focus-visible{outline:2px solid var(--or-clair);outline-offset:3px}
+.result{
+  margin-top:18px;padding:22px 18px 20px;text-align:center;border-radius:18px;
+  background:radial-gradient(130% 120% at 50% 0%,rgba(233,190,98,.22),rgba(233,190,98,.06));
+  border:1.5px solid rgba(233,190,98,.62);
+  box-shadow:inset 0 0 0 4px rgba(6,31,24,.35);
+  animation:montee .28s ease-out both;
+}
+.result .etiquette{
+  margin:0;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--or);
+}
+.result .name{
+  display:block;margin:8px 0 4px;font-size:clamp(30px,8vw,38px);font-weight:800;letter-spacing:-.02em;
+  color:#fdf0cd;text-shadow:0 2px 18px rgba(233,190,98,.45);
+}
+.surprise{margin:10px 0 0;font-size:14px;color:#d3e3d8}
+.rules{margin-top:26px;padding-top:22px;border-top:1px solid rgba(233,190,98,.2)}
+.regle{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 10px}
+.cadeau{flex:none;color:var(--or)}
+.budget{
+  display:inline-block;margin:0;padding:6px 13px;border-radius:999px;
+  font-size:13px;font-weight:700;letter-spacing:.04em;color:#08281e;
+  background:linear-gradient(180deg,#fbe9bd,var(--or));
+}
+.gift-when{margin:0;font-size:15px;color:var(--creme)}
+.link-note{margin:14px 0 0;font-size:13.5px;line-height:1.6;color:#c9dbd0}
+.etoile{display:flex;align-items:center;gap:10px;margin:20px 0 16px;color:var(--or)}
+.etoile::before,.etoile::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(233,190,98,.45))}
+.etoile::after{background:linear-gradient(90deg,rgba(233,190,98,.45),transparent)}
+#info{
+  max-width:460px;margin:0 auto;padding:26px 24px;border-radius:20px;text-align:center;
+  background:linear-gradient(165deg,#124b37,#082a20);border:1px solid var(--trait);
+  color:var(--creme);font-size:15px;
+}
+[hidden]{display:none!important}
+@keyframes scintille{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes montee{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:540px){.carte{padding:26px 20px 22px;border-radius:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><main>
+<p id="info" hidden></p>
+<section class="carte" id="carte" hidden>
+<svg class="coin coin-gauche" viewBox="0 0 132 132" fill="none" aria-hidden="true">
+<g fill="#e9be62" opacity=".55"><circle cx="26" cy="30" r="3"/><rect x="52" y="18" width="5" height="5" rx="1" transform="rotate(22 54 20)"/><circle cx="16" cy="72" r="2"/></g>
+<g fill="#9fe3bd" opacity=".6"><rect x="70" y="44" width="4" height="4" rx="1" transform="rotate(-28 72 46)"/><circle cx="40" cy="96" r="2.4"/></g>
+<g fill="#f5f0e3" opacity=".45"><circle cx="92" cy="22" r="1.8"/><rect x="24" y="112" width="3" height="8" rx="1.5" transform="rotate(-32 25 116)"/></g>
+</svg>
+<svg class="coin coin-droite" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+<g fill="#e9be62" opacity=".55"><circle cx="94" cy="34" r="3.2"/><rect x="62" y="16" width="5" height="5" rx="1" transform="rotate(-18 64 18)"/><circle cx="106" cy="78" r="2"/></g>
+<g fill="#9fe3bd" opacity=".6"><rect x="42" y="52" width="4" height="4" rx="1" transform="rotate(30 44 54)"/><circle cx="84" cy="104" r="2.2"/></g>
+<g fill="#f5f0e3" opacity=".45"><circle cx="28" cy="26" r="1.8"/></g>
+</svg>
+<svg class="boule" viewBox="0 0 96 128" fill="none" aria-hidden="true">
+<path d="M48 0v8" stroke="#e9be62" stroke-width="1.4" stroke-linecap="round"/>
+<path d="M48 12c-6-3-12-1-12 3s7 5 12 1c5 4 12 3 12-1s-6-6-12-3Z" fill="#e9be62"/>
+<rect x="42" y="16" width="12" height="7" rx="2.5" fill="#e9be62"/>
+<circle cx="48" cy="80" r="40" fill="#0f4a37" stroke="#e9be62" stroke-width="1.6"/>
+<path d="M9 80c10-7 68-7 78 0" stroke="rgba(248,226,168,.26)" stroke-width="1.3"/>
+<path d="M36 59c-5 6-7 13-7 21" stroke="rgba(255,255,255,.32)" stroke-width="4.5" stroke-linecap="round"/>
+<path d="M48 60l4 13 13 4-13 4-4 13-4-13-13-4 13-4z" fill="#e9be62"/>
+<circle cx="17" cy="48" r="2.1" fill="#f8e2a8"/>
+<circle cx="79" cy="42" r="1.7" fill="#f8e2a8"/>
+<circle cx="85" cy="70" r="1.4" fill="#f8e2a8"/>
+</svg>
 <p class="eyebrow"></p>
-<h2>Secret Santa</h2>
+<h1>Secret Santa</h1>
 <p class="date"></p>
-<p class="intro-card"><strong id="salutation"></strong><br>Cette année, tu participes au Secret Santa de la Peuplade. À qui auras-tu le plaisir de faire un cadeau ?</p>
-<div class="guest-box"><h3>Les participants</h3><p class="guests"></p><p class="note" hidden></p><svg class="magic-art" viewBox="0 0 42 26" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M21 2l2.4 8.6L32 13l-8.6 2.4L21 24l-2.4-8.6L10 13l8.6-2.4L21 2ZM7 3v8M3 7h8m24 7v8m-4-4h8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-<button class="reveal-button" type="button" aria-expanded="false">Découvrir à qui j’offre un cadeau</button>
+<p class="intro"><strong id="salutation"></strong>Cette année, tu participes au Secret Santa de la Peuplade. À qui auras-tu le plaisir de faire un cadeau ?</p>
+<div class="encart"><h2>Les participants</h2><ul class="chips" id="participants"></ul><p class="note" hidden></p></div>
+<button class="reveal" type="button" aria-expanded="false">Découvrir à qui j’offre un cadeau</button>
 <div class="result" aria-live="polite" hidden>
-<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 21h32v20H8zm-3-7h38v7H5zm19 0v27m0-27c-12 0-13-9-7-9 4 0 7 9 7 9Zm0 0c12 0 13-9 7-9-4 0-7 9-7 9Z"/></svg>
-<p>Tu offres un cadeau à <strong class="name"></strong></p><p class="surprise"></p>
+<p class="etiquette">Tu offres un cadeau à</p>
+<p class="name"></p>
+<p class="surprise"></p>
 </div>
 <div class="rules">
-<p><strong class="budget"></strong></p>
-<div class="festive-divider" aria-hidden="true"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 16C6 17 2 12 2 6c5 3 8 0 10 5m2 5c8 1 12-4 12-10-5 3-8 0-10 5"/><circle cx="14" cy="13" r="2"/><circle cx="11" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+<div class="etoile" aria-hidden="true"><svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M20 2l2.2 7.6L30 12l-7.8 2.4L20 22l-2.2-7.6L10 12l7.8-2.4L20 2Z" stroke-linejoin="round"/><circle cx="6" cy="6" r="1.2"/><circle cx="34" cy="17" r="1.2"/></svg></div>
+<div class="regle">
+<svg class="cadeau" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2.5"/><path d="M3 13.5h18M12 9v12"/><path d="M12 9c-1.6-3.6-4.2-4.4-5.3-3.2C5.6 6.9 6.9 9 9.4 9H12Zm0 0c1.6-3.6 4.2-4.4 5.3-3.2C18.4 6.9 17.1 9 14.6 9H12Z"/></svg>
+<span class="budget"></span>
 <p class="gift-when"></p>
+</div>
 <p class="link-note"></p>
 </div>
-</section></main>
+</section>
+</main>
 <script>
 'use strict';
 (() => {
   const info = document.getElementById('info');
   const carte = document.getElementById('carte');
+  const VIDE = 'Ouvre le lien personnel reçu par message pour accéder à ton invitation.';
+  const INVALIDE = 'Ce lien est incomplet ou invalide. Demande à la personne qui te l’a envoyé de te le renvoyer.';
   function lireLien(brut) {
     if (!/^_[A-Za-z0-9_-]{1,2048}$/.test(brut)) throw new Error();
     const charge = brut.slice(1);
@@ -40,26 +203,37 @@ body{padding:16px}.public{max-width:540px;margin:auto}.art,.magic-art{pointer-ev
     const champs = texte.split('|');
     if (champs[0] !== 'v3' || champs.length < 11) throw new Error();
     const [, invite, cadeau, eyebrow, date, budget, surprise, expire, lienNote, note, ...invites] = champs;
-    if (!invite || !cadeau || !eyebrow || !date || !budget || !expire) throw new Error();
+    if (!invite || !cadeau || !eyebrow || !date || !budget || !expire || !invites.length) throw new Error();
     return {invite, cadeau, eyebrow, date, budget, surprise, expire, lienNote, note, invites};
   }
   function afficher() {
     carte.hidden = true;
     info.hidden = false;
-    if (!location.hash) { info.textContent = 'Ouvre le lien personnel reçu par message pour accéder à ton invitation.'; return; }
+    info.textContent = VIDE;
+    if (!location.hash) return;
     let data;
     try { data = lireLien(location.hash.slice(1)); }
-    catch { info.textContent = 'Ce lien est incomplet ou invalide. Demande à la personne qui te l’a envoyé de te le renvoyer.'; return; }
+    catch { info.textContent = INVALIDE; return; }
     const expiration = Date.parse(data.expire);
     if (!Number.isFinite(expiration) || Date.now() >= expiration) { info.textContent = 'Cette invitation a expiré.'; return; }
     if (!data.invites.includes(data.invite) || !data.invites.includes(data.cadeau) || data.invite === data.cadeau) {
-      info.textContent = 'Ce lien est incomplet ou invalide. Demande à la personne qui te l’a envoyé de te le renvoyer.';
+      info.textContent = INVALIDE;
       return;
     }
     carte.querySelector('.eyebrow').textContent = data.eyebrow;
     carte.querySelector('#salutation').textContent = 'Coucou ' + data.invite + ' !';
     carte.querySelector('.date').textContent = data.date;
-    carte.querySelector('.guests').textContent = data.invites.join(', ') + '.';
+    const liste = carte.querySelector('#participants');
+    const saut = document.createElement('li');
+    saut.className = 'saut';
+    saut.setAttribute('aria-hidden', 'true');
+    const milieu = Math.ceil(data.invites.length / 2);
+    const items = data.invites.map((nom, i) => {
+      const item = document.createElement('li');
+      item.textContent = nom;
+      return item;
+    });
+    liste.replaceChildren(...items.slice(0, milieu), saut, ...items.slice(milieu));
     const note = carte.querySelector('.note');
     if (data.note) { note.textContent = data.note; note.hidden = false; } else { note.hidden = true; }
     carte.querySelector('.budget').textContent = data.budget;
@@ -67,7 +241,12 @@ body{padding:16px}.public{max-width:540px;margin:auto}.art,.magic-art{pointer-ev
     carte.querySelector('.link-note').textContent = data.lienNote;
     carte.querySelector('.surprise').textContent = data.surprise;
     const bouton = carte.querySelector('button'), resultat = carte.querySelector('.result'), nom = resultat.querySelector('.name');
-    const masquer = () => { resultat.hidden = true; nom.textContent = ''; bouton.setAttribute('aria-expanded','false'); bouton.textContent = 'Découvrir à qui j’offre un cadeau'; };
+    const masquer = () => {
+      resultat.hidden = true;
+      nom.textContent = '';
+      bouton.setAttribute('aria-expanded','false');
+      bouton.textContent = 'Découvrir à qui j’offre un cadeau';
+    };
     masquer();
     bouton.onclick = () => {
       if (Date.now() >= expiration) { masquer(); afficher(); return; }
